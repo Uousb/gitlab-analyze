@@ -1,0 +1,9 @@
+__pycache__/
+bin/
+lib/
+lib64
+.arts/
+.codeartsdoer/
+
+.env
+pyvenv.cfg

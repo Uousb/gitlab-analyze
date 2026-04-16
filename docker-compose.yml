@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  gitlab-stats-service:
+    image: gitlab-stats-service:latest
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+    
+    container_name: gitlab-stats-service
+    
+    restart: unless-stopped
+    
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Shanghai  # 设置时区，防止日志时间不对
+    
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./logs:/app/logs
+    
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+          cpus: '1'
+
+networks:
+  default:
+    driver: bridge
